@@ -89,5 +89,5 @@ página de produto, carrinho e checkout com validação, e aponta erros de conso
 
 ## Publicar no GitHub Pages
 
-O workflow `.github/workflows/deploy.yml` gera o build e publica a cada push na `main`.
-Na primeira vez, ative em **Settings > Pages > Source: GitHub Actions**.
+O site é servido pela branch `gh-pages`, que guarda só o build (o código-fonte fica na `main`).
+Para atualizar: `npm run deploy` (gera o build e envia a pasta `dist/` para a `gh-pages`).

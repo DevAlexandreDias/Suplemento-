@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "render": "node scripts/render-products.mjs",
-    "test:fluxo": "node scripts/flow.mjs http://127.0.0.1:5173"
+    "test:fluxo": "node scripts/flow.mjs http://127.0.0.1:5173",
+    "deploy": "bash scripts/deploy-gh-pages.sh"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",
