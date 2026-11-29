@@ -1,0 +1,76 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 var(--s-5);
+  border-radius: var(--r-s);
+  font-stretch: 112%;
+  font-weight: 700;
+  font-size: var(--t-sm);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform 380ms var(--ease-out), background-color var(--dur-2), color var(--dur-2), box-shadow var(--dur-2);
+  -webkit-tap-highlight-color: transparent;
+}
+.inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  transition: transform 380ms var(--ease-out);
+}
+.inner svg { width: 18px; height: 18px; flex: none; }
+.full { width: 100%; }
+
+/* preenchimento que sobe ao passar o mouse */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(101%);
+  transition: transform 420ms var(--ease-out);
+}
+@media (hover: hover) {
+  .btn:hover::before { transform: none; }
+}
+.btn:active { transform: scale(0.97) !important; transition-duration: 90ms; }
+.btn:disabled { cursor: not-allowed; opacity: 0.55; }
+.btn:disabled::before { display: none; }
+
+/* primário */
+.primary.dark { background: var(--cobalto); color: var(--giz); }
+.primary.dark::before { background: var(--ferro); }
+.primary.light { background: var(--giz); color: var(--ferro); }
+.primary.light::before { background: #fff; }
+.primary.cobalt { background: var(--giz); color: var(--cobalto-esc); }
+.primary.cobalt::before { background: #fff; }
+
+/* secundário: contorno */
+.secondary { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.secondary.dark { color: var(--ferro); }
+.secondary.dark::before { background: var(--ferro); }
+.secondary.light, .secondary.cobalt { color: var(--giz); }
+.secondary.light::before, .secondary.cobalt::before { background: var(--giz); }
+@media (hover: hover) {
+  .secondary.dark:hover { color: var(--giz); }
+  .secondary.light:hover { color: var(--ferro); }
+  .secondary.cobalt:hover { color: var(--cobalto-esc); }
+}
+
+.ghost { min-height: 44px; padding: 0 var(--s-3); background: transparent; }
+.ghost::before { background: var(--linha); }
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 700ms linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

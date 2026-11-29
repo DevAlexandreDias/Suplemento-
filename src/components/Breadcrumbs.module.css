@@ -1,0 +1,6 @@
+.nav ol { display: flex; flex-wrap: wrap; gap: var(--s-2); font-size: var(--t-sm); color: var(--aco); }
+.nav li { display: inline-flex; align-items: center; gap: var(--s-2); }
+.nav li + li::before { content: '/'; opacity: 0.5; }
+.nav a { text-decoration: none; padding: 6px 0; }
+.nav a:hover { color: var(--ferro); text-decoration: underline; text-underline-offset: 0.2em; }
+.nav [aria-current] { color: var(--ferro); font-weight: 600; }

@@ -1,0 +1,22 @@
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 44px minmax(36px, auto) 44px;
+  align-items: center;
+  border: 1.5px solid var(--linha-forte);
+  border-radius: var(--r-s);
+}
+.stepper button {
+  height: 44px;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--dur-1);
+}
+.stepper button:hover:not(:disabled) { background: var(--giz-2); }
+.stepper button:active:not(:disabled) svg { transform: scale(0.8); }
+.stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
+.stepper svg { width: 16px; height: 16px; transition: transform var(--dur-1); }
+.stepper output { text-align: center; font-weight: 700; }
+.md button { height: 50px; }
+.sm { grid-template-columns: 36px 28px 36px; }
+.sm button { height: 36px; }
+.sm svg { width: 14px; height: 14px; }

@@ -1,0 +1,80 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--ferro);
+  color: var(--giz);
+  padding-top: var(--s-9);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s-6);
+}
+@media (min-width: 720px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1080px) {
+  .grid { grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr; }
+}
+.brand { display: grid; gap: var(--s-3); align-content: start; max-width: 34ch; }
+.mark { font-size: 1.5rem; }
+.demo { font-size: var(--t-sm); color: var(--aco-claro); }
+.h {
+  margin-bottom: var(--s-3);
+  font-stretch: 112%;
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--aco-claro);
+}
+.grid ul { display: grid; gap: 2px; margin-bottom: var(--s-5); }
+.grid a {
+  display: inline-block;
+  padding: 6px 0;
+  text-decoration: none;
+}
+.grid a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.contact li { padding: 6px 0; }
+.todo {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px dashed var(--linha-clara);
+  border-radius: var(--r-s);
+  font-size: var(--t-xs);
+  color: var(--aco-claro);
+  white-space: nowrap;
+}
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: var(--s-5);
+  margin-top: var(--s-6);
+  border-top: 1px solid var(--linha-clara);
+  font-size: var(--t-sm);
+  color: var(--aco-claro);
+}
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  color: var(--giz);
+  font-weight: 650;
+}
+.top svg { width: 18px; height: 18px; transition: transform var(--dur-2) var(--ease-out); }
+.top:hover svg { transform: translateY(-3px); }
+.giant {
+  font-stretch: 62%;
+  font-weight: 900;
+  font-size: 31vw;
+  line-height: 0.74;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--grafite);
+  margin-bottom: -0.06em;
+  user-select: none;
+}
+
+.legal { display: flex; flex-wrap: wrap; gap: 4px var(--s-5); }

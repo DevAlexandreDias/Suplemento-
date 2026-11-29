@@ -1,0 +1,62 @@
+.backdrop { position: fixed; inset: 0; z-index: 95; background: rgb(27 29 33 / 0.5); }
+.panel {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 96;
+  max-height: 100dvh;
+  overflow-y: auto;
+  padding-block: var(--s-4) var(--s-6);
+  background: var(--giz);
+  color: var(--ferro);
+}
+.form {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  border-bottom: 2px solid var(--ferro);
+}
+.icon { width: 24px; height: 24px; }
+.form input {
+  min-width: 0;
+  height: 72px;
+  border: 0;
+  background: transparent;
+  font-stretch: 75%;
+  font-weight: 760;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+.form input::placeholder { color: var(--aco-claro); }
+.form input:focus-visible { box-shadow: none; }
+.form:focus-within { border-color: var(--cobalto); }
+.form input::-webkit-search-cancel-button { display: none; }
+.close { display: grid; place-items: center; width: 44px; height: 44px; }
+.close svg { width: 24px; height: 24px; }
+.status { margin: var(--s-4) 0 var(--s-3); font-size: var(--t-sm); color: var(--aco); }
+.suggest { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.suggest button {
+  min-height: 40px;
+  padding: 0 var(--s-4);
+  border: 1.5px solid var(--linha-forte);
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  transition: background-color var(--dur-1), border-color var(--dur-1);
+}
+.suggest button:hover { background: var(--ferro); color: var(--giz); border-color: var(--ferro); }
+.empty { max-width: 60ch; }
+.results { display: grid; }
+.result {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--linha);
+  text-decoration: none;
+}
+.result:hover .name { color: var(--cobalto); }
+.thumb { width: 56px; height: 56px; background: var(--giz-2); display: grid; place-items: center; overflow: hidden; }
+.thumb img { width: 120%; max-width: none; }
+.name { display: block; font-weight: 700; }
+.meta { display: block; font-size: var(--t-sm); color: var(--aco); }
+.all { margin-top: var(--s-4); min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; }

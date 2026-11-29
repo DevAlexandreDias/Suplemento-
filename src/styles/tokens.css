@@ -1,0 +1,72 @@
+/*
+ * Ímpeto — tokens do design system
+ * Cobalto (ação e campo de marca), giz (base), ferro (texto e cenas escuras).
+ * As cores de linha (brasa, âmbar, musgo) aparecem só nas embalagens e nas cenas.
+ */
+:root {
+  --cobalto: #1f3bd1;
+  --cobalto-esc: #142a9e;
+  --cobalto-claro: #dfe4fb;
+  --giz: #eeefea;
+  --giz-2: #e4e6e0;
+  --giz-3: #d6d9d1;
+  --ferro: #1b1d21;
+  --grafite: #2b2e34;
+  --aco: #575d66;
+  --aco-claro: #a8adb4;
+  --brasa: #d9481f;
+  --brasa-esc: #a8340f;
+  --ambar: #e39b2d;
+  --musgo: #2f6e4f;
+  --ok: #1d7347;
+  --erro: #b3261e;
+  --linha: rgb(27 29 33 / 0.14);
+  --linha-forte: rgb(27 29 33 / 0.34);
+  --linha-clara: rgb(238 239 234 / 0.22);
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* escala tipográfica (razão ~1,25) */
+  --t-xs: 0.8125rem;
+  --t-sm: 0.9375rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.5625rem;
+  --t-2xl: 1.9375rem;
+  --t-3xl: clamp(2rem, 3.6vw, 2.75rem);
+  --t-4xl: clamp(2.5rem, 5.4vw, 4.25rem);
+  --t-5xl: clamp(3.25rem, 8vw, 7.5rem);
+
+  /* espaçamento em múltiplos de 4 */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 144px;
+
+  --gutter: clamp(16px, 4vw, 56px);
+  --maxw: 1440px;
+  --strip-h: 30px;
+  --header-h: 64px;
+
+  --r-s: 2px;
+  --r-m: 8px;
+  --r-pill: 999px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-1: 150ms;
+  --dur-2: 260ms;
+  --dur-3: 520ms;
+
+  --focus: 0 0 0 2px var(--giz), 0 0 0 4px var(--cobalto);
+}
+
+@media (min-width: 1080px) {
+  :root { --header-h: 72px; }
+}

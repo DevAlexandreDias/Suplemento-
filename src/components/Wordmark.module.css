@@ -1,0 +1,21 @@
+.mark {
+  position: relative;
+  display: inline-block;
+  font-stretch: 125%;
+  font-weight: 820;
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  padding-top: 0.32em;
+}
+.accent {
+  position: absolute;
+  left: 0.08em;
+  top: -0.02em;
+  width: 0.34em;
+  height: 0.13em;
+  background: currentColor;
+  transform: rotate(-54deg);
+  transform-origin: left center;
+  translate: 0 0.3em;
+}
