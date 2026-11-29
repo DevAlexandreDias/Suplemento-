@@ -97,9 +97,9 @@ export function CartDrawer() {
                             >
                               <Trash2 aria-hidden="true" />
                             </button>
+                            <p className={`${s.price} num`}>{money(l.total)}</p>
                           </div>
                         </div>
-                        <p className={`${s.price} num`}>{money(l.total)}</p>
                       </motion.li>
                     )
                   })}

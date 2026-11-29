@@ -70,7 +70,7 @@ export function Footer() {
           <span>{store.address}</span>
         </p>
         <p>Pagamento por Pix, cartão e boleto quando a loja integrar um gateway.</p>
-        <button type="button" className={s.top} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+        <button type="button" className={s.top} onClick={() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}>
           <ArrowUp aria-hidden="true" /> Voltar ao topo
         </button>
       </div>

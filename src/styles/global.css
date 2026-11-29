@@ -29,7 +29,7 @@ button { cursor: pointer; background: none; border: 0; padding: 0; }
 a { color: inherit; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 p, li, dd { text-wrap: pretty; }
-ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+:where(ul, ol)[role='list'] { list-style: none; padding: 0; }
 
 :focus { outline: none; }
 :focus-visible { outline: none; box-shadow: var(--focus); border-radius: var(--r-s); }

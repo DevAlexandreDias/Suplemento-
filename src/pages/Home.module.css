@@ -296,7 +296,7 @@
 .catRow {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: 'name thumb' 'count thumb';
   align-items: center;
   gap: 2px var(--s-4);
@@ -306,12 +306,13 @@
 }
 .catName {
   grid-area: name;
-  font-size: clamp(2.5rem, 6vw, 6.25rem);
+  font-size: clamp(2rem, 8.6vw, 6.25rem);
+  overflow-wrap: anywhere;
   transition: transform 500ms var(--ease-out), color var(--dur-2);
 }
 .catBlurb { display: none; grid-area: blurb; }
 .catCount { grid-area: count; font-size: var(--t-sm); color: var(--aco); }
-.catThumb { grid-area: thumb; width: 76px; height: 76px; display: grid; place-items: center; overflow: hidden; }
+.catThumb { grid-area: thumb; width: 72px; height: 72px; display: grid; place-items: center; overflow: hidden; }
 .catThumb img { width: 125%; max-width: none; }
 
 @media (hover: hover) and (pointer: fine) {

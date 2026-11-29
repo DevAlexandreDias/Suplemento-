@@ -74,7 +74,8 @@ export function Header() {
     <>
       <div className={cls}>
         <p className={s.strip}>
-          <span>Protótipo com marca e produtos demonstrativos. Nenhum pedido ou pagamento é processado.</span>
+          <span className={s.stripLong}>Protótipo com marca e produtos demonstrativos. Nenhum pedido ou pagamento é processado.</span>
+          <span className={s.stripShort}>Protótipo: marca e produtos demonstrativos.</span>
         </p>
         <header className={s.header}>
           <div className={`wrap ${s.row}`}>

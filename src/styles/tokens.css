@@ -49,7 +49,7 @@
   --s-9: 96px;
   --s-10: 144px;
 
-  --gutter: clamp(16px, 4vw, 56px);
+  --gutter: clamp(20px, 4.4vw, 64px);
   --maxw: 1440px;
   --strip-h: 30px;
   --header-h: 64px;

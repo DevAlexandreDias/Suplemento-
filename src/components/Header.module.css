@@ -19,6 +19,11 @@
   text-align: center;
 }
 .strip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stripLong { display: none; }
+@media (min-width: 720px) {
+  .stripLong { display: inline; }
+  .stripShort { display: none; }
+}
 
 .header {
   position: relative;

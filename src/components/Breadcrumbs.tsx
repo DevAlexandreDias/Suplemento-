@@ -8,7 +8,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
     <nav aria-label="Você está em" className={s.nav}>
       <ol role="list">
         {items.map((c, i) => (
-          <li key={c.label}>
+          <li key={`${i}-${c.label}`}>
             {c.to && i < items.length - 1 ? <Link to={c.to}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
           </li>
         ))}

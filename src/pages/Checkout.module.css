@@ -13,8 +13,12 @@
 }
 .notice svg { width: 18px; height: 18px; flex: none; }
 
-.steps { display: flex; gap: var(--s-5); padding: 0; margin: var(--s-2) 0; list-style: none; flex-wrap: wrap; }
-.steps li { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 650; color: var(--aco); }
+.steps { display: flex; gap: var(--s-3) var(--s-5); padding: 0; margin: var(--s-2) 0; list-style: none; flex-wrap: wrap; }
+.steps li { display: inline-flex; align-items: center; gap: var(--s-2); font-weight: 650; font-size: var(--t-sm); color: var(--aco); }
+@media (max-width: 420px) {
+  .steps { gap: var(--s-3); }
+  .stepNum { width: 24px !important; height: 24px !important; }
+}
 .steps li[data-state='current'] { color: var(--ferro); }
 .steps li[data-state='done'] { color: var(--ok); }
 .stepNum {
@@ -116,3 +120,21 @@
 .totals dd { margin: 0; font-weight: 650; }
 .total { padding-top: var(--s-3); border-top: 2px solid var(--ferro); font-size: var(--t-lg); }
 .total dt, .total dd { font-weight: 800; }
+
+/* total sempre visível no celular */
+.mobileTotal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 1.5px solid var(--linha-forte);
+  border-radius: var(--r-s);
+  background: #fff;
+  text-align: left;
+}
+.mobileTotal span { font-size: var(--t-sm); color: var(--aco); }
+.mobileLink { margin-left: auto; color: var(--ferro) !important; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 1000px) {
+  .mobileTotal { display: none; }
+}

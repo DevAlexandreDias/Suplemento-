@@ -128,6 +128,12 @@ export default function Checkout() {
         <Info aria-hidden="true" /> Checkout demonstrativo: nenhum pedido é criado e nenhum pagamento é processado.
       </p>
 
+      <button type="button" className={s.mobileTotal} onClick={() => document.getElementById('resumo')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>
+        <span>{lines.reduce((n, l) => n + l.qty, 0)} itens</span>
+        <strong className="num">Total {money(total)}</strong>
+        <span className={s.mobileLink}>Ver resumo</span>
+      </button>
+
       <ol className={s.steps} aria-label="Etapas">
         {STEPS.map((label, i) => (
           <li key={label} data-state={i < step ? 'done' : i === step ? 'current' : 'next'} aria-current={i === step ? 'step' : undefined}>

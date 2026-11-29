@@ -174,7 +174,7 @@ function Stage() {
             </p>
             <div className={s.ctas} data-hero-fade>
               <Button to="/loja" tone="cobalt" magnetic>Explorar suplementos</Button>
-              <Button to="/#destaques" variant="secondary" tone="cobalt" onClick={(e) => { e.preventDefault(); document.getElementById('destaques')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' }) }}>
+              <Button variant="secondary" tone="cobalt" onClick={() => document.getElementById('destaques')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })}>
                 Ver produtos
               </Button>
             </div>

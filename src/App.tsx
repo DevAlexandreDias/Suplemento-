@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import { HashRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { Header } from './components/Header'
@@ -18,12 +18,21 @@ import { useUI } from './store/ui'
 const RenderStage = lazy(() => import('./three/RenderStage'))
 
 const scrollMemory = new Map<string, number>()
+// a SPA cuida da rolagem; evita o navegador restaurar uma posição errada no meio da transição
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
 let booted = false
 
 /** Rolagem e foco ao trocar de página (SPA acessível). */
 function PageFrame({ children }: { children: React.ReactNode }) {
   const location = useLocation()
   const navType = useNavigationType()
+  // guarda a rolagem da entrada que está saindo, no momento da navegação
+  const prevKey = useRef(location.key)
+  if (prevKey.current !== location.key) {
+    scrollMemory.set(prevKey.current, window.scrollY)
+    prevKey.current = location.key
+  }
+  // só ao trocar de página: filtros e busca na URL não mexem na rolagem nem no foco
   useEffect(() => {
     const first = !booted
     booted = true
@@ -37,10 +46,7 @@ function PageFrame({ children }: { children: React.ReactNode }) {
         h1.focus({ preventScroll: true })
       }
     }
-    const onScroll = () => scrollMemory.set(location.key, window.scrollY)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [location.key]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [location.pathname]) // eslint-disable-line react-hooks/exhaustive-deps
   return <>{children}</>
 }
 
