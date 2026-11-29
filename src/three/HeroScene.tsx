@@ -79,7 +79,7 @@ function Dust({ count, colorRef, motionRef, introRef }: { count: number; colorRe
     if (!p || !mat.current) return
     const k = 1 - Math.exp(-dt * 2)
     mat.current.color.lerp(tmp.set(colorRef.current ?? '#ffffff'), k)
-    mat.current.opacity = 0.7 * (introRef.current ?? 1)
+    mat.current.opacity = (window.innerWidth < 720 ? 0.45 : 0.7) * (introRef.current ?? 1)
     if (!motionRef.current) return
     const arr = p.geometry.attributes.position.array as Float32Array
     const t = state.clock.elapsedTime
@@ -192,12 +192,12 @@ function Rig({ drag, onReady }: { drag: RefObject<Drag>; onReady: () => void }) 
     const exit = smooth(2.0, 2.4, s.f)
     const heroY = (mobile ? 0.2 : 0.16) * halfH
     const lx = mobile ? 0 : 0.42 * halfW
-    const ly = (mobile ? 0.42 : 0.0) * halfH
+    const ly = (mobile ? 0.5 : 0.0) * halfH
     const x = lx * w
     const float = auto ? Math.sin(t * 1.1) * 0.05 : 0
     const baseY = heroY + (ly - heroY) * w + exit * exit * 1.25 * halfH
     const y = baseY + float - (1 - ie) * 3.4
-    const sc = (mobile ? 1 + 0.15 * w : 1 - 0.04 * w) * (1 - 0.4 * exit) * (0.86 + 0.14 * ie)
+    const sc = (mobile ? 1 - 0.1 * w : 1 - 0.04 * w) * (1 - 0.4 * exit) * (0.86 + 0.14 * ie)
     if (group.current) {
       group.current.position.set(x, y, 0)
       group.current.scale.setScalar(sc)

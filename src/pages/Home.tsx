@@ -124,7 +124,7 @@ function Stage() {
         const rest = el.querySelectorAll('[data-after]')
         if (reduced) return
         gsap.timeline({
-          scrollTrigger: { trigger: el, start: 'top 62%', end: 'bottom 30%', toggleActions: 'play reverse play reverse' },
+          scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         })
           .from(title, { yPercent: 105, duration: 0.8, ease: 'expo.out' })
           .from(rest, { y: 24, opacity: 0, duration: 0.6, stagger: 0.08, ease: 'power3.out' }, '-=0.5')
