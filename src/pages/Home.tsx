@@ -52,7 +52,6 @@ function Stage() {
   const root = useRef<HTMLDivElement>(null)
   const sticky = useRef<HTMLDivElement>(null)
   const bg = useRef<HTMLDivElement>(null)
-  const giant = useRef<HTMLDivElement>(null)
   const posters = useRef<HTMLDivElement>(null)
   const hero = useRef<HTMLElement>(null)
   const [webgl] = useState(hasWebGL)
@@ -85,7 +84,6 @@ function Stage() {
   // rolagem → estado da cena, cor de fundo e saída da tipografia gigante
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const words = gsap.utils.toArray<HTMLElement>('[data-word]', giant.current)
       let lastLine = 0
       ScrollTrigger.create({
         trigger: root.current,
@@ -98,9 +96,6 @@ function Stage() {
           stage.f = y / vh - 1
           if (bg.current) bg.current.style.backgroundColor = bgAt(stage.f)
           const h = stage.h
-          if (words[0]) words[0].style.transform = `translate3d(${-h * 28}vw, ${h * 6}vh, 0)`
-          if (words[1]) words[1].style.transform = `translate3d(${h * 28}vw, ${h * 6}vh, 0)`
-          if (giant.current) giant.current.style.opacity = String(1 - clamp01(h * 1.4))
           // sem WebGL: a imagem faz o mesmo caminho do pote 3D (2.5D)
           if (posters.current && !webgl) {
             const w = smooth(0.25, 0.95, h)
@@ -133,8 +128,7 @@ function Stage() {
       // entrada do hero (um único momento orquestrado)
       if (!reduced) {
         const tl = gsap.timeline({ defaults: { ease: 'expo.out' } })
-        tl.from(words, { yPercent: 40, opacity: 0, duration: 1.6, stagger: 0.12 }, 0.1)
-          .from('[data-h1-line]', { yPercent: 110, duration: 1.1, stagger: 0.08 }, 0.55)
+        tl.from('[data-h1-line]', { yPercent: 110, duration: 1.1, stagger: 0.08 }, 0.55)
           .from('[data-hero-fade]', { y: 16, opacity: 0, duration: 0.9, stagger: 0.06, ease: 'power3.out' }, 0.9)
       }
     }, root)
@@ -145,10 +139,6 @@ function Stage() {
     <div className={s.stage} ref={root} data-ready={ready || undefined} data-line={line}>
       <div className={s.sticky} ref={sticky}>
         <div className={s.bg} ref={bg} />
-        <div className={s.giant} ref={giant} aria-hidden="true">
-          <span data-word>Todo</span>
-          <span data-word>dia</span>
-        </div>
         {/* imagem enquanto o 3D carrega, e alternativa sem WebGL (2.5D) */}
         <div className={s.posters} ref={posters} data-hidden={(webgl && ready) || undefined} aria-hidden="true">
           {LINES.map((l, i) => (

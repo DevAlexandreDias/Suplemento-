@@ -179,8 +179,8 @@ function Rig({ drag, onReady }: { drag: RefObject<Drag>; onReady: () => void }) 
     // enquadramento: distância da câmera garante o pote inteiro em qualquer proporção de tela
     const aspect = size.width / size.height
     const tanH = Math.tan(((30 / 2) * Math.PI) / 180)
-    const dH = 2.45 / 0.42 / (2 * tanH)
-    const dW = 2.4 / (mobile ? 0.5 : 0.4) / (2 * tanH * aspect)
+    const dH = 2.45 / (mobile ? 0.32 : 0.42) / (2 * tanH)
+    const dW = 2.4 / (mobile ? 0.62 : 0.4) / (2 * tanH * aspect)
     const camZ = Math.max(dH, dW) - 0.5 * w
     camera.position.z += (camZ - camera.position.z) * (s.introStart === t ? 1 : k)
     camera.position.y = 0
@@ -190,7 +190,7 @@ function Rig({ drag, onReady }: { drag: RefObject<Drag>; onReady: () => void }) 
 
     // posição: centro no hero; à direita (desktop) ou acima (celular) nas linhas; encolhe na saída
     const exit = smooth(2.0, 2.4, s.f)
-    const heroY = (mobile ? 0.2 : 0.16) * halfH
+    const heroY = (mobile ? 0.3 : 0.16) * halfH
     const lx = mobile ? 0 : 0.42 * halfW
     const ly = (mobile ? 0.5 : 0.0) * halfH
     const x = lx * w

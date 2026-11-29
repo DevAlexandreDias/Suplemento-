@@ -43,29 +43,6 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* palavras gigantes atrás da embalagem */
-.giant {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 42svh;
-  transform: translateY(-50%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-inline: calc(var(--gutter) * 0.6);
-  font-stretch: 62%;
-  font-weight: 900;
-  font-size: clamp(120px, 21vw, 420px);
-  line-height: 0.8;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
-  color: rgb(238 239 234 / 0.94);
-  pointer-events: none;
-  will-change: opacity;
-}
-.giant span { display: block; will-change: transform; }
-
 .posters {
   position: absolute;
   left: 50%;
@@ -239,18 +216,8 @@
 
 /* celular: hero empilhado, palavras acima e abaixo do pote */
 @media (max-width: 719px) {
-  .giant {
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: stretch;
-    top: 16svh;
-    transform: none;
-    height: 46svh;
-    font-size: min(33vw, 15svh);
-    text-align: center;
-  }
-  .posters { top: 40%; width: min(40svh, 66vw); }
-  .controls { top: calc(40svh - 70px); }
+  .posters { top: 35%; width: min(48svh, 80vw); }
+  .controls { top: calc(35svh - 66px); }
   .h1 { font-size: clamp(2.25rem, 10.5vw, 3rem); }
   .lede { font-size: var(--t-md); }
   .ctas { flex-wrap: nowrap; gap: var(--s-2); }
